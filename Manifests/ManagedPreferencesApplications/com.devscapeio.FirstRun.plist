@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>pfm_app_url</key>
+	<string>https://github.com/DevScape-io/FirstRun</string>
+	<key>pfm_description</key>
+	<string>Configure FirstRun, the Jamf Pro device-assignment app for iPhone, iPad, and Apple TV. A technician assigns the device to a site (Jamf Pro building) and, optionally, a role; FirstRun writes the assignment back to the device's Jamf Pro record.</string>
+	<key>pfm_documentation_url</key>
+	<string>https://github.com/DevScape-io/FirstRun/blob/main/README.md</string>
+	<key>pfm_domain</key>
+	<string>com.devscapeio.FirstRun</string>
+	<key>pfm_format_version</key>
+	<integer>1</integer>
+	<key>pfm_interaction</key>
+	<string>exclusive</string>
+	<key>pfm_last_modified</key>
+	<date>2026-11-13T00:00:00Z</date>
+	<key>pfm_platforms</key>
+	<array>
+		<string>iOS</string>
+		<string>iPadOS</string>
+		<string>tvOS</string>
+	</array>
+	<key>pfm_subkeys</key>
+	<array>
+		<dict>
+			<key>pfm_default</key>
+			<string>Configures FirstRun</string>
+			<key>pfm_description</key>
+			<string>The human-readable description of this payload. This description appears on the Detail screen.</string>
+			<key>pfm_name</key>
+			<string>PayloadDescription</string>
+			<key>pfm_title</key>
+			<string>Payload Description</string>
+			<key>pfm_type</key>
+			<string>string</string>
+		</dict>
+		<dict>
+			<key>pfm_default</key>
+			<string>FirstRun</string>
+			<key>pfm_description</key>
+			<string>The human-readable name for the profile payload. The name appears on the Detail screen and doesn't need to be unique.</string>
+			<key>pfm_name</key>
+			<string>PayloadDisplayName</string>
+			<key>pfm_require</key>
+			<string>always</string>
+			<key>pfm_title</key>
+			<string>Payload Display Name</string>
+			<key>pfm_type</key>
+			<string>string</string>
+		</dict>
+		<dict>
+			<key>pfm_default</key>
+			<string>com.devscapeio.FirstRun</string>
+			<key>pfm_description</key>
+			<string>The reverse-DNS-style identifier for the payload. This identifier is usually the same as the TopLevel value, with an additional appended component. This string must be unique within the profile.
+During a profile replacement, the system updates payloads with the same 'PayloadIdentifier' and 'PayloadUUID' in the old and new profiles.</string>
+			<key>pfm_name</key>
+			<string>PayloadIdentifier</string>
+			<key>pfm_require</key>
+			<string>always</string>
+			<key>pfm_title</key>
+			<string>Payload Identifier</string>
+			<key>pfm_type</key>
+			<string>string</string>
+		</dict>
+		<dict>
+			<key>pfm_default</key>
+			<string>com.devscapeio.FirstRun</string>
+			<key>pfm_description</key>
+			<string>The payload type, which each payload domain's reference page specifies.</string>
+			<key>pfm_name</key>
+			<string>PayloadType</string>
+			<key>pfm_require</key>
+			<string>always</string>
+			<key>pfm_title</key>
+			<string>Payload Type</string>
+			<key>pfm_type</key>
+			<string>string</string>
+		</dict>
+		<dict>
+			<key>pfm_default</key>
+			<string></string>
+			<key>pfm_description</key>
+			<string>The globally unique identifier for the payload. The actual content is unimportant, but must be globally unique. In macOS, use 'uuidgen' to generate UUIDs.
+During a profile replacement, the system updates payloads with the same 'PayloadIdentifier' and 'PayloadUUID' in the old and new profiles.</string>
+			<key>pfm_format</key>
+			<string>^[0-9A-Za-z]{8}-[0-9A-Za-z]{4}-[0-9A-Za-z]{4}-[0-9A-Za-z]{4}-[0-9A-Za-z]{12}$</string>
+			<key>pfm_name</key>
+			<string>PayloadUUID</string>
+			<key>pfm_require</key>
+			<string>always</string>
+			<key>pfm_title</key>
+			<string>Payload UUID</string>
+			<key>pfm_type</key>
+			<string>string</string>
+		</dict>
+		<dict>
+			<key>pfm_default</key>
+			<integer>1</integer>
+			<key>pfm_description</key>
+			<string>The version of this specific payload.</string>
+			<key>pfm_name</key>
+			<string>PayloadVersion</string>
+			<key>pfm_range_list</key>
+			<array>
+				<integer>1</integer>
+			</array>
+			<key>pfm_require</key>
+			<string>always</string>
+			<key>pfm_title</key>
+			<string>Payload Version</string>
+			<key>pfm_type</key>
+			<string>integer</string>
+		</dict>
+		<dict>
+			<key>pfm_description</key>
+			<string>The human-readable string containing the name of the organization that provides the profile. This value doesn't need to match the organization payload value in the enclosing dictionary.</string>
+			<key>pfm_name</key>
+			<string>PayloadOrganization</string>
+			<key>pfm_title</key>
+			<string>Payload Organization</string>
+			<key>pfm_type</key>
+			<string>string</string>
+		</dict>
+		<dict>
+			<key>pfm_description</key>
+			<string>Base URL of the Jamf Pro tenant FirstRun talks to, including the scheme.
+
+Enter the tenant root only — no trailing slash and no '/api' path — FirstRun appends its own endpoints (/api/oauth/token, /api/v1/buildings, /JSSResource/mobiledevices/…).
+
+Example: https://your-tenant.jamfcloud.com</string>
+			<key>pfm_format</key>
+			<string>^https?://[^\s/]+(/[^\s]*)?$</string>
+			<key>pfm_name</key>
+			<string>jamfProURL</string>
+			<key>pfm_note</key>
+			<string>If this key is missing, empty, or not a parsable URL, FirstRun shows its "Configuration Required" screen instead of the onboarding flow.</string>
+			<key>pfm_require</key>
+			<string>always</string>
+			<key>pfm_title</key>
+			<string>Jamf Pro Server URL</string>
+			<key>pfm_type</key>
+			<string>string</string>
+			<key>pfm_value_placeholder</key>
+			<string>https://your-tenant.jamfcloud.com</string>
+		</dict>
+		<dict>
+			<key>pfm_description</key>
+			<string>Client ID of the Jamf Pro API client used for the OAuth client-credentials grant (Jamf Pro → Settings → System → API roles and clients).
+
+The associated API role needs, at minimum: Read Mobile Devices, Update Mobile Devices, and Read Buildings — plus read/write on any extension attributes named below.</string>
+			<key>pfm_name</key>
+			<string>oauthClientID</string>
+			<key>pfm_note</key>
+			<string>Managed App Configuration supports OAuth client credentials only. The username and password (basic auth) option in the app is available exclusively through the on-device manual configuration editor, and cannot be delivered by MDM.</string>
+			<key>pfm_require</key>
+			<string>always</string>
+			<key>pfm_title</key>
+			<string>OAuth Client ID</string>
+			<key>pfm_type</key>
+			<string>string</string>
+			<key>pfm_value_placeholder</key>
+			<string>firstrun-app-prod</string>
+		</dict>
+		<dict>
+			<key>pfm_description</key>
+			<string>Client secret paired with the OAuth Client ID above. FirstRun exchanges it for a short-lived access token that is cached in memory only and never written to disk.</string>
+			<key>pfm_name</key>
+			<string>oauthClientSecret</string>
+			<key>pfm_note</key>
+			<string>This value is a credential. Deliver it in an encrypted profile or through your MDM's App Configuration, never in a plain-text profile committed to source control, and rotate it if it is ever exported in the clear.</string>
+			<key>pfm_require</key>
+			<string>always</string>
+			<key>pfm_sensitive</key>
+			<true/>
+			<key>pfm_title</key>
+			<string>OAuth Client Secret</string>
+			<key>pfm_type</key>
+			<string>string</string>
+			<key>pfm_value_placeholder</key>
+			<string>••••••••••••••••</string>
+		</dict>
+		<dict>
+			<key>pfm_default</key>
+			<string>$SERIALNUMBER</string>
+			<key>pfm_description</key>
+			<string>Serial number of the device being set up. It must match the device's record in Jamf Pro inventory — FirstRun looks the device up by serial and refuses to submit if the lookup does not match.
+
+Leave this as the Jamf Pro variable $SERIALNUMBER so the serial is substituted at install time, or type a literal serial for a single-device test deployment.</string>
+			<key>pfm_name</key>
+			<string>serialNumber</string>
+			<key>pfm_note</key>
+			<string>FirstRun treats any value that still begins with '$' as an unsubstituted variable and refuses to start. If devices land on the "Configuration Required" screen with a literal $SERIALNUMBER, the MDM is not performing variable substitution — check that the value is delivered as App Configuration rather than pasted into a static payload.</string>
+			<key>pfm_range_list</key>
+			<array>
+				<string>$SERIALNUMBER</string>
+			</array>
+			<key>pfm_range_list_allow_custom_value</key>
+			<true/>
+			<key>pfm_range_list_titles</key>
+			<array>
+				<string>$SERIALNUMBER (substituted by Jamf Pro)</string>
+			</array>
+			<key>pfm_require</key>
+			<string>always</string>
+			<key>pfm_title</key>
+			<string>Device Serial Number</string>
+			<key>pfm_type</key>
+			<string>string</string>
+			<key>pfm_value_placeholder</key>
+			<string>$SERIALNUMBER</string>
+		</dict>
+		<dict>
+			<key>pfm_description</key>
+			<string>Six-digit passcode that unlocks the "Change site" action — the action a technician uses to move a device that is already assigned to a building.
+
+Leave this unset to hide "Change site" entirely. Set it to 000000 to offer the action without prompting, or to any other six-digit code to require that code on an on-screen keypad first.
+
+The passcode is stored in this app configuration, so anyone who can read the configuration in your MDM can read it. It is here to prevent an accidental site change, not to act as a security boundary.</string>
+			<key>pfm_format</key>
+			<string>^[0-9]{6}$</string>
+			<key>pfm_name</key>
+			<string>changeSitePasscode</string>
+			<key>pfm_note</key>
+			<string>The value must be exactly six digits. Anything else — a shorter or longer code, or one containing a non-digit — is treated as a misconfiguration and hides "Change site", because the keypad submits on the sixth digit and could never match it.</string>
+			<key>pfm_title</key>
+			<string>Change Site Passcode</string>
+			<key>pfm_type</key>
+			<string>string</string>
+			<key>pfm_value_placeholder</key>
+			<string>482913</string>
+		</dict>
+		<dict>
+			<key>pfm_description</key>
+			<string>Roles offered on the Role step, shown in the order listed here.
+
+Leave this list empty (or omit the key) to skip the Role step entirely — the technician then goes straight from picking a site to submitting.</string>
+			<key>pfm_name</key>
+			<string>setupRoleOptions</string>
+			<key>pfm_subkeys</key>
+			<array>
+				<dict>
+					<key>pfm_title</key>
+					<string>Role</string>
+					<key>pfm_type</key>
+					<string>string</string>
+					<key>pfm_value_placeholder</key>
+					<string>Front Desk Device</string>
+					<key>pfm_value_unique</key>
+					<true/>
+				</dict>
+			</array>
+			<key>pfm_title</key>
+			<string>Setup Role Options</string>
+			<key>pfm_type</key>
+			<string>array</string>
+		</dict>
+		<dict>
+			<key>pfm_description</key>
+			<string>Optional helper text shown beneath a role once the technician selects it.
+
+Each entry's key is the role name as it appears in Setup Role Options; the value is the description. Matching ignores letter case and surrounding whitespace. Roles with no entry — or with an empty description — simply show no helper text.</string>
+			<key>pfm_name</key>
+			<string>setupRoleDescriptions</string>
+			<key>pfm_note</key>
+			<string>Entries whose key does not correspond to a role in Setup Role Options are ignored. They are harmless, but they will never be displayed.</string>
+			<key>pfm_subkeys</key>
+			<array>
+				<dict>
+					<key>pfm_description</key>
+					<string>The role name, exactly as listed in Setup Role Options.</string>
+					<key>pfm_name</key>
+					<string>{{key}}</string>
+					<key>pfm_title</key>
+					<string>Role Name</string>
+					<key>pfm_type</key>
+					<string>string</string>
+					<key>pfm_value_placeholder</key>
+					<string>Front Desk Device</string>
+				</dict>
+				<dict>
+					<key>pfm_description</key>
+					<string>The description shown under that role when it is selected.</string>
+					<key>pfm_name</key>
+					<string>{{value}}</string>
+					<key>pfm_title</key>
+					<string>Description</string>
+					<key>pfm_type</key>
+					<string>string</string>
+					<key>pfm_value_placeholder</key>
+					<string>Shared check-in and scheduling device at the front desk.</string>
+				</dict>
+			</array>
+			<key>pfm_title</key>
+			<string>Setup Role Descriptions</string>
+			<key>pfm_type</key>
+			<string>dictionary</string>
+		</dict>
+		<dict>
+			<key>pfm_description</key>
+			<string>Optional icon shown beside a role, in place of the default role icon.
+
+Each entry's key is the role name as it appears in Setup Role Options; the value is the name of an SF Symbol, such as stethoscope or tv.fill. Matching of the role name ignores letter case and surrounding whitespace. Roles with no entry keep the default icon.</string>
+			<key>pfm_name</key>
+			<string>setupRoleIcons</string>
+			<key>pfm_note</key>
+			<string>Symbol names are case-sensitive and must exist on the device's OS version — browse them in Apple's SF Symbols app. A misspelled name, or a symbol newer than the device's OS, falls back to the default icon. Entries whose key does not correspond to a role in Setup Role Options are ignored.</string>
+			<key>pfm_subkeys</key>
+			<array>
+				<dict>
+					<key>pfm_description</key>
+					<string>The role name, exactly as listed in Setup Role Options.</string>
+					<key>pfm_name</key>
+					<string>{{key}}</string>
+					<key>pfm_title</key>
+					<string>Role Name</string>
+					<key>pfm_type</key>
+					<string>string</string>
+					<key>pfm_value_placeholder</key>
+					<string>Front Desk Device</string>
+				</dict>
+				<dict>
+					<key>pfm_description</key>
+					<string>The SF Symbol name shown beside that role.</string>
+					<key>pfm_name</key>
+					<string>{{value}}</string>
+					<key>pfm_title</key>
+					<string>SF Symbol Name</string>
+					<key>pfm_type</key>
+					<string>string</string>
+					<key>pfm_value_placeholder</key>
+					<string>person.badge.clock.fill</string>
+				</dict>
+			</array>
+			<key>pfm_title</key>
+			<string>Setup Role Icons</string>
+			<key>pfm_type</key>
+			<string>dictionary</string>
+		</dict>
+		<dict>
+			<key>pfm_conditionals</key>
+			<array>
+				<dict>
+					<key>pfm_require</key>
+					<string>always</string>
+					<key>pfm_target_conditions</key>
+					<array>
+						<dict>
+							<key>pfm_present</key>
+							<true/>
+							<key>pfm_target</key>
+							<string>setupRoleTimestampExtensionAttribute</string>
+						</dict>
+					</array>
+				</dict>
+			</array>
+			<key>pfm_description</key>
+			<string>Display name of the mobile device extension attribute in Jamf Pro that receives the selected role when the technician submits.
+
+The name must match the extension attribute in Jamf Pro exactly. Leave this unset to collect the role in the flow without writing it to inventory.</string>
+			<key>pfm_name</key>
+			<string>setupRoleExtensionAttribute</string>
+			<key>pfm_note</key>
+			<string>Nothing is written unless a role is actually chosen, so this key has no effect while Setup Role Options is empty.</string>
+			<key>pfm_title</key>
+			<string>Setup Role Extension Attribute</string>
+			<key>pfm_type</key>
+			<string>string</string>
+			<key>pfm_value_placeholder</key>
+			<string>Setup Role</string>
+		</dict>
+		<dict>
+			<key>pfm_description</key>
+			<string>Display name of the mobile device extension attribute that receives an ISO 8601 timestamp of the moment the role was submitted (for example 2026-09-03T14:22:31Z).
+
+Written only when Setup Role Extension Attribute is also set and a role was chosen.</string>
+			<key>pfm_name</key>
+			<string>setupRoleTimestampExtensionAttribute</string>
+			<key>pfm_title</key>
+			<string>Setup Role Timestamp Extension Attribute</string>
+			<key>pfm_type</key>
+			<string>string</string>
+			<key>pfm_value_placeholder</key>
+			<string>Setup Role Timestamp</string>
+		</dict>
+		<dict>
+			<key>pfm_default</key>
+			<false/>
+			<key>pfm_description</key>
+			<string>Ask the technician which building the device belongs to, and assign that building to the device in Jamf Pro.
+
+Off by default: leave this unset, or set it to false, and FirstRun never reads, shows, or assigns a building — setup asks for the role only. Set it to true to add the building step ahead of the role step.</string>
+			<key>pfm_name</key>
+			<string>showBuildingStep</string>
+			<key>pfm_note</key>
+			<string>With this off and no Setup Role Options — or roles but no Setup Role Extension Attribute to save them in — FirstRun has nothing to ask and stops on a "Nothing to Set Up" screen. The site change passcode and Show Building Address only apply while this is on, as does the Read Buildings API privilege.</string>
+			<key>pfm_title</key>
+			<string>Show Building Step</string>
+			<key>pfm_type</key>
+			<string>boolean</string>
+		</dict>
+		<dict>
+			<key>pfm_default</key>
+			<true/>
+			<key>pfm_description</key>
+			<string>Show each building's street address, city and state, and country beneath its name on the site list and summary screens.
+
+On by default: leave this unset, or set it to true, to show addresses. Set it to false to show building names only. While addresses are hidden, site search matches building names only.</string>
+			<key>pfm_name</key>
+			<string>showBuildingAddress</string>
+			<key>pfm_title</key>
+			<string>Show Building Address</string>
+			<key>pfm_type</key>
+			<string>boolean</string>
+		</dict>
+		<dict>
+			<key>pfm_default</key>
+			<false/>
+			<key>pfm_description</key>
+			<string>Offer Test Configuration in FirstRun's hidden support menu (long-press the step counter). It lets a tester change the serial number, roles, extension attribute names, site change passcode, and building address display in memory and restart the flow — without editing this configuration in your MDM.
+
+The server URL and credentials cannot be changed there, and nothing is saved: relaunching the app returns to this configuration. Leave this off for production devices.</string>
+			<key>pfm_name</key>
+			<string>debugMode</string>
+			<key>pfm_title</key>
+			<string>Debug Mode</string>
+			<key>pfm_type</key>
+			<string>boolean</string>
+		</dict>
+	</array>
+	<key>pfm_targets</key>
+	<array>
+		<string>system</string>
+	</array>
+	<key>pfm_title</key>
+	<string>FirstRun</string>
+	<key>pfm_unique</key>
+	<true/>
+	<key>pfm_version</key>
+	<integer>7</integer>
+</dict>
+</plist>
