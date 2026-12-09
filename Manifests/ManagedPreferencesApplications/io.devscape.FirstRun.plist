@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>pfm_app_url</key>
-	<string>https://github.com/DevScape-io/FirstRun</string>
+	<string>https://apps.apple.com/app/id6844404927</string>
 	<key>pfm_description</key>
 	<string>Configure FirstRun, the Jamf Pro device-assignment app for iPhone, iPad, and Apple TV. A technician assigns the device to a site (Jamf Pro building) and, optionally, a role; FirstRun writes the assignment back to the device's Jamf Pro record.</string>
 	<key>pfm_documentation_url</key>
@@ -439,6 +439,6 @@ The server URL and credentials cannot be changed there, and nothing is saved: re
 	<key>pfm_unique</key>
 	<true/>
 	<key>pfm_version</key>
-	<integer>12</integer>
+	<integer>13</integer>
 </dict>
 </plist>
