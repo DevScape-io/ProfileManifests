@@ -1229,7 +1229,7 @@
 			<key>path</key>
 			<string>Manifests/ManagedPreferencesApplications/io.devscape.FirstRun.plist</string>
 			<key>version</key>
-			<integer>13</integer>
+			<integer>14</integer>
 		</dict>
 		<key>io.macadmins.Outset</key>
 		<dict>
